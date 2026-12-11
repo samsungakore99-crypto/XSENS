@@ -1,0 +1,85 @@
+name: Build X-SENS APK
+
+on:
+  push:
+    branches: [main]
+    paths: ['X-SENS-project.zip', '.github/workflows/build.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Unpack project
+        run: |
+          unzip -q X-SENS-project.zip -d _project
+          D=$(dirname "$(find _project -name settings.gradle.kts | head -1)")
+          echo "PROJECT_DIR=$D" >> "$GITHUB_ENV"
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.11.1'
+
+      - name: Signing key
+        run: |
+          cd "$PROJECT_DIR"
+          base64 -d ci/debug.keystore.b64 > ci/debug.keystore 2>/dev/null || true
+          if ! keytool -list -keystore ci/debug.keystore -storepass android >/dev/null 2>&1; then
+            rm -f ci/debug.keystore
+            keytool -genkeypair -keystore ci/debug.keystore -storepass android -keypass android \
+              -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10000 \
+              -dname "CN=X-SENS Debug,O=X-SENS,C=RU"
+          fi
+
+      - name: Build APK
+        shell: bash
+        run: |
+          cd "$PROJECT_DIR"
+          gradle :app:assembleRelease --no-daemon --console=plain 2>&1 | tee "$GITHUB_WORKSPACE/build.log"
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: X-SENS-apk
+          path: ${{ env.PROJECT_DIR }}/app/build/outputs/apk/release/app-release.apk
+
+      - name: Publish APK to release latest
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp "$PROJECT_DIR/app/build/outputs/apk/release/app-release.apk" X-SENS.apk
+          gh release delete latest --cleanup-tag --yes || true
+          gh release create latest X-SENS.apk \
+            --title "X-SENS (сборка ${{ github.run_number }})" \
+            --notes "Автосборка из коммита ${{ github.sha }}" \
+            --target "${{ github.sha }}"
+
+      - name: Save build log (on failure)
+        if: failure()
+        run: |
+          [ -f build.log ] || echo "build.log missing" > build.log
+          mkdir -p /tmp/ci
+          { grep -nE "^e: |error:|FAILURE|What went wrong|Execution failed" build.log | head -80; echo "-----"; tail -n 80 build.log; } > /tmp/ci/build-error.log || true
+          git config user.name "xsens-ci"
+          git config user.email "ci@users.noreply.github.com"
+          git checkout --orphan ci-logs
+          git rm -rf --quiet . || true
+          cp /tmp/ci/build-error.log build-error.log
+          git add build-error.log
+          git commit -m "build log for ${{ github.sha }}"
+          git push --force origin ci-logs
