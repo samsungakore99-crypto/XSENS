@@ -26,6 +26,12 @@ jobs:
           D=$(dirname "$(find _project -name settings.gradle.kts | head -1)")
           echo "PROJECT_DIR=$D" >> "$GITHUB_ENV"
 
+      - name: Fix imports
+        run: |
+          cd "$PROJECT_DIR/app/src/main/java/app/xsens/ui"
+          grep -q "runtime.getValue" Components.kt || sed -i 's/^import androidx.compose.runtime.Composable$/&\nimport androidx.compose.runtime.getValue/' Components.kt
+          grep -q "core.animateFloat" HomeScreen.kt || sed -i 's/^import androidx.compose.animation.core.RepeatMode$/&\nimport androidx.compose.animation.core.animateFloat/' HomeScreen.kt
+
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
