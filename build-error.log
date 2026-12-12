@@ -1,0 +1,90 @@
+48:e: file:///home/runner/work/XSENS/XSENS/_project/xsens/app/src/main/java/app/xsens/MainViewModel.kt:51:9 Platform declaration clash: The following declarations have the same JVM signature (setFixSens(Z)V):
+51:e: file:///home/runner/work/XSENS/XSENS/_project/xsens/app/src/main/java/app/xsens/MainViewModel.kt:53:9 Platform declaration clash: The following declarations have the same JVM signature (setMaxFps(Z)V):
+54:e: file:///home/runner/work/XSENS/XSENS/_project/xsens/app/src/main/java/app/xsens/MainViewModel.kt:59:9 Platform declaration clash: The following declarations have the same JVM signature (setAutoLaunch(Z)V):
+57:e: file:///home/runner/work/XSENS/XSENS/_project/xsens/app/src/main/java/app/xsens/MainViewModel.kt:99:5 Platform declaration clash: The following declarations have the same JVM signature (setFixSens(Z)V):
+60:e: file:///home/runner/work/XSENS/XSENS/_project/xsens/app/src/main/java/app/xsens/MainViewModel.kt:104:5 Platform declaration clash: The following declarations have the same JVM signature (setMaxFps(Z)V):
+63:e: file:///home/runner/work/XSENS/XSENS/_project/xsens/app/src/main/java/app/xsens/MainViewModel.kt:122:5 Platform declaration clash: The following declarations have the same JVM signature (setAutoLaunch(Z)V):
+68:FAILURE: Build failed with an exception.
+70:* What went wrong:
+71:Execution failed for task ':app:compileReleaseKotlin'.
+-----
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preReleaseBuild UP-TO-DATE
+> Task :app:mergeReleaseJniLibFolders
+> Task :app:mergeReleaseNativeLibs
+> Task :app:checkReleaseDuplicateClasses
+
+> Task :app:stripReleaseDebugSymbols
+Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so.
+
+> Task :app:buildKotlinToolingMetadata
+> Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :app:extractReleaseNativeSymbolTables
+> Task :app:mergeReleaseNativeDebugMetadata NO-SOURCE
+> Task :app:generateReleaseResValues
+> Task :app:checkReleaseAarMetadata
+> Task :app:mapReleaseSourceSetPaths
+> Task :app:generateReleaseResources
+> Task :app:packageReleaseResources
+> Task :app:mergeReleaseResources
+> Task :app:createReleaseCompatibleScreenManifests
+> Task :app:extractDeepLinksRelease
+> Task :app:parseReleaseLocalResources
+> Task :app:processReleaseMainManifest
+> Task :app:processReleaseManifest
+> Task :app:desugarReleaseFileDependencies
+> Task :app:mergeReleaseStartupProfile
+> Task :app:javaPreCompileRelease
+> Task :app:mergeReleaseArtProfile
+> Task :app:mergeReleaseShaders
+> Task :app:compileReleaseShaders NO-SOURCE
+> Task :app:generateReleaseAssets UP-TO-DATE
+> Task :app:mergeReleaseAssets
+> Task :app:processReleaseManifestForPackage
+> Task :app:compressReleaseAssets
+> Task :app:extractReleaseVersionControlInfo
+> Task :app:processReleaseResources
+> Task :app:collectReleaseDependencies
+> Task :app:sdkReleaseDependencyData
+> Task :app:optimizeReleaseResources
+> Task :app:validateSigningRelease
+> Task :app:writeReleaseAppMetadata
+> Task :app:writeReleaseSigningConfigVersions
+> Task :app:mergeExtDexRelease
+
+> Task :app:compileReleaseKotlin FAILED
+e: file:///home/runner/work/XSENS/XSENS/_project/xsens/app/src/main/java/app/xsens/MainViewModel.kt:51:9 Platform declaration clash: The following declarations have the same JVM signature (setFixSens(Z)V):
+    fun `<set-fixSens>`(`<set-?>`: Boolean): Unit defined in app.xsens.MainViewModel
+    fun setFixSens(v: Boolean): Unit defined in app.xsens.MainViewModel
+e: file:///home/runner/work/XSENS/XSENS/_project/xsens/app/src/main/java/app/xsens/MainViewModel.kt:53:9 Platform declaration clash: The following declarations have the same JVM signature (setMaxFps(Z)V):
+    fun `<set-maxFps>`(`<set-?>`: Boolean): Unit defined in app.xsens.MainViewModel
+    fun setMaxFps(v: Boolean): Unit defined in app.xsens.MainViewModel
+e: file:///home/runner/work/XSENS/XSENS/_project/xsens/app/src/main/java/app/xsens/MainViewModel.kt:59:9 Platform declaration clash: The following declarations have the same JVM signature (setAutoLaunch(Z)V):
+    fun `<set-autoLaunch>`(`<set-?>`: Boolean): Unit defined in app.xsens.MainViewModel
+    fun setAutoLaunch(v: Boolean): Unit defined in app.xsens.MainViewModel
+e: file:///home/runner/work/XSENS/XSENS/_project/xsens/app/src/main/java/app/xsens/MainViewModel.kt:99:5 Platform declaration clash: The following declarations have the same JVM signature (setFixSens(Z)V):
+    fun `<set-fixSens>`(`<set-?>`: Boolean): Unit defined in app.xsens.MainViewModel
+    fun setFixSens(v: Boolean): Unit defined in app.xsens.MainViewModel
+e: file:///home/runner/work/XSENS/XSENS/_project/xsens/app/src/main/java/app/xsens/MainViewModel.kt:104:5 Platform declaration clash: The following declarations have the same JVM signature (setMaxFps(Z)V):
+    fun `<set-maxFps>`(`<set-?>`: Boolean): Unit defined in app.xsens.MainViewModel
+    fun setMaxFps(v: Boolean): Unit defined in app.xsens.MainViewModel
+e: file:///home/runner/work/XSENS/XSENS/_project/xsens/app/src/main/java/app/xsens/MainViewModel.kt:122:5 Platform declaration clash: The following declarations have the same JVM signature (setAutoLaunch(Z)V):
+    fun `<set-autoLaunch>`(`<set-?>`: Boolean): Unit defined in app.xsens.MainViewModel
+    fun setAutoLaunch(v: Boolean): Unit defined in app.xsens.MainViewModel
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_4-1797051430373.json
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':app:compileReleaseKotlin'.
+> A failure occurred while executing org.jetbrains.kotlin.compilerRunner.GradleCompilerRunnerWithWorkers$GradleKotlinCompilerWorkAction
+   > Compilation error. See log for more details
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights.
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 21s
+35 actionable tasks: 35 executed
