@@ -26,11 +26,12 @@ jobs:
           D=$(dirname "$(find _project -name settings.gradle.kts | head -1)")
           echo "PROJECT_DIR=$D" >> "$GITHUB_ENV"
 
-      - name: Fix imports
+      - name: Patch sources
         run: |
-          cd "$PROJECT_DIR/app/src/main/java/app/xsens/ui"
-          grep -q "runtime.getValue" Components.kt || sed -i 's/^import androidx.compose.runtime.Composable$/&\nimport androidx.compose.runtime.getValue/' Components.kt
-          grep -q "core.animateFloat" HomeScreen.kt || sed -i 's/^import androidx.compose.animation.core.RepeatMode$/&\nimport androidx.compose.animation.core.animateFloat/' HomeScreen.kt
+          cd "$PROJECT_DIR/app/src/main/java/app/xsens"
+          grep -q "runtime.getValue" ui/Components.kt || sed -i 's/^import androidx.compose.runtime.Composable$/&\nimport androidx.compose.runtime.getValue/' ui/Components.kt
+          grep -q "core.animateFloat" ui/HomeScreen.kt || sed -i 's/^import androidx.compose.animation.core.RepeatMode$/&\nimport androidx.compose.animation.core.animateFloat/' ui/HomeScreen.kt
+          sed -i 's/setFixSens/updateFixSens/g; s/setMaxFps/updateMaxFps/g; s/setAutoLaunch/updateAutoLaunch/g' MainViewModel.kt ui/HomeScreen.kt ui/SettingsAbout.kt
 
       - uses: actions/setup-java@v4
         with:
